@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Units Desk: exact unit conversions (an agentic website)</title>
+  <meta name="description" content="Exact unit conversions from published definitions, with an assistant that any other agentic website can load (with your consent).">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; frame-src 'self' https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <link rel="alternate" type="application/json" href="./agent-manifest.json" title="Agent manifest (Open Agentic Web)">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./kiln/kiln.css">
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="eyebrow">An open agentic website</p>
+      <h1>Units Desk</h1>
+      <p class="lede">Exact conversions for length, mass, volume, area, speed, data size and temperature. Every factor is exact by definition: no estimates.</p>
+    </div>
+  </header>
+
+  <main class="wrap grid">
+    <section class="card" aria-labelledby="conv-h">
+      <h2 id="conv-h">Convert</h2>
+      <form id="converter" class="converter">
+        <label>Value <input id="value" type="number" step="any" value="1" required></label>
+        <label>Category <select id="category"></select></label>
+        <label>From <select id="from"></select></label>
+        <label>To <select id="to"></select></label>
+        <button type="submit">Convert</button>
+      </form>
+      <output id="result" class="result" aria-live="polite"></output>
+      <p id="definition" class="muted"></p>
+
+      <h3>Pinned conversions</h3>
+      <ul id="favourites" class="favs"></ul>
+      <div class="row">
+        <button type="button" id="pin">Pin this conversion</button>
+        <button type="button" id="clear">Clear pinned</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="ask-h">
+      <h2 id="ask-h">Ask the Units Desk assistant</h2>
+      <div id="assistant"><p class="muted">The assistant needs JavaScript. Enable JavaScript to use the converter and assistant.</p></div>
+    </section>
+
+    <section class="card wide" aria-labelledby="open-h">
+      <h2 id="open-h">This page is an agentic website</h2>
+      <p>Its agents are published as data, so any site can run them in the visitor's own browser, on the visitor's own model, after the visitor approves:</p>
+      <ul class="files">
+        <li><a href="./agent-manifest.json">agent-manifest.json</a>: names the <code>units_desk</code> network and its front agent</li>
+        <li><a href="./units_desk.hocon">units_desk.hocon</a>: the canonical Neuro SAN HOCON source (2 agents)</li>
+        <li><a href="./units_desk.network.json">units_desk.network.json</a>: the resolved, data-only definition runtimes load</li>
+        <li><a href="./bridge/kiln-bridge.html">bridge/kiln-bridge.html</a>: lets other sites use the three <em>read-only</em> lookups (convert, definition, list), on this origin, through origin-checked messages</li>
+        <li><a href="./.well-known/agent-card.json">.well-known/agent-card.json</a> and <a href="./.well-known/kiln.json">.well-known/kiln.json</a>: discovery metadata</li>
+      </ul>
+      <p>Network URL for other sites: <code id="network-url"></code></p>
+      <p class="muted">Pinning and clearing favourites change this page, so they are never shared with other sites, and you confirm them here. Your messages and the page data the assistant reads go to the model provider you choose in ⚙ AI model settings; without one, the bundled intent model selects tools in this browser.</p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Runs on <a href="{{REPO_URL}}">Kiln</a>, an independent Apache-2.0 browser runtime for the Open Agentic Web MVP Profile 0.3. Definitions: SI, the 1959 international yard and pound, US customary and UK imperial volume definitions.</p>
+  </footer>
+</body>
+</html>

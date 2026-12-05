@@ -1,0 +1,67 @@
+/* Kiln assistant styles. Override the --kiln-* variables to match your site. */
+.kiln {
+  --kiln-primary: #9a3412;
+  --kiln-bg: #fffaf5;
+  --kiln-fg: #1c1917;
+  --kiln-muted: #57534e;
+  --kiln-border: #e7d8c9;
+  --kiln-user: #f3e8dc;
+  --kiln-radius: 12px;
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--kiln-fg);
+  background: var(--kiln-bg);
+  border: 1px solid var(--kiln-border);
+  border-radius: var(--kiln-radius);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 100%;
+}
+.kiln-broken { padding: 12px; border: 1px solid #fca5a5; background: #fef2f2; border-radius: 8px; }
+.kiln-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+.kiln-brand { display: block; font-size: 1.05rem; }
+.kiln-desc { display: block; color: var(--kiln-muted); font-size: .9rem; }
+.kiln-router { font-size: .8rem; padding: 3px 8px; border-radius: 999px; background: #fff; border: 1px solid var(--kiln-border); white-space: nowrap; }
+.kiln-target { display: flex; gap: 8px; align-items: center; font-size: .9rem; color: var(--kiln-muted); }
+.kiln-target-select { flex: 1; min-width: 0; }
+.kiln-log { min-height: 180px; max-height: 420px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 4px; }
+.kiln-msg { padding: 8px 12px; border-radius: 10px; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 92%; }
+.kiln-user { align-self: flex-end; background: var(--kiln-user); }
+.kiln-assistant { align-self: flex-start; background: #fff; border: 1px solid var(--kiln-border); }
+.kiln-note { color: var(--kiln-muted); font-size: .85rem; margin: 4px 0; }
+.kiln-msg.kiln-note { align-self: center; background: transparent; }
+.kiln-error { align-self: stretch; background: #fef2f2; border: 1px solid #fca5a5; color: #7f1d1d; }
+.kiln-pending:empty::after { content: "…"; animation: kiln-blink 1s infinite; }
+@keyframes kiln-blink { 50% { opacity: .2; } }
+.kiln-samples { display: flex; flex-wrap: wrap; gap: 6px; }
+.kiln-chip { font-size: .82rem; border-radius: 999px; padding: 4px 10px; background: #fff; border: 1px solid var(--kiln-border); cursor: pointer; text-align: left; }
+.kiln-input { display: flex; gap: 8px; align-items: stretch; }
+.kiln-text { flex: 1; resize: vertical; font: inherit; padding: 8px; border-radius: 8px; border: 1px solid var(--kiln-border); }
+.kiln-buttons { display: flex; flex-direction: column; gap: 4px; }
+.kiln button { font: inherit; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--kiln-border); background: #fff; cursor: pointer; color: var(--kiln-fg); }
+.kiln button:disabled { opacity: .5; cursor: default; }
+.kiln .kiln-send, .kiln .kiln-primary, .kiln-dialog .kiln-primary { background: var(--kiln-primary, #9a3412); border-color: var(--kiln-primary, #9a3412); color: #fff; }
+.kiln-panel { border-top: 1px solid var(--kiln-border); padding-top: 6px; }
+.kiln-panel summary { cursor: pointer; font-weight: 600; font-size: .92rem; }
+.kiln-panel label { display: flex; flex-direction: column; gap: 2px; margin: 6px 0; font-size: .88rem; }
+.kiln-panel label.kiln-check { flex-direction: row; align-items: center; gap: 6px; }
+.kiln-panel input[type=text], .kiln-panel input[type=url], .kiln-panel input[type=password], .kiln-panel select { font: inherit; padding: 6px; border-radius: 6px; border: 1px solid var(--kiln-border); }
+.kiln-warn { color: #92400e; font-size: .85rem; }
+.kiln-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.kiln-activity-list { font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; max-height: 260px; overflow-y: auto; padding-left: 22px; margin: 6px 0; }
+.kiln-activity-list time { color: var(--kiln-muted); }
+.kiln-ev-consent, .kiln-ev-private_context, .kiln-ev-router_inherited { color: #1e3a8a; }
+.kiln-ev-error, .kiln-ev-budget, .kiln-ev-capability_unavailable { color: #991b1b; }
+.kiln-ev-receipt, .kiln-ev-confirmation { color: #14532d; }
+.kiln-dialog { max-width: min(560px, 94vw); border: 1px solid #d6c4b3; border-radius: 14px; padding: 18px 20px; font: 15px/1.5 system-ui, sans-serif; color: #1c1917; }
+.kiln-dialog::backdrop { background: rgba(28, 25, 23, .45); }
+.kiln-dialog h2 { margin: 0 0 8px; font-size: 1.15rem; }
+.kiln-dialog pre { background: #f5f5f4; padding: 8px; border-radius: 8px; overflow: auto; max-height: 220px; font-size: 12.5px; white-space: pre-wrap; }
+.kiln-dialog button { font: inherit; padding: 7px 14px; border-radius: 8px; border: 1px solid #d6c4b3; background: #fff; cursor: pointer; }
+.kiln-dialog .kiln-danger { background: #b91c1c; border-color: #b91c1c; color: #fff; }
+.kiln-origin { font: 600 1rem ui-monospace, Menlo, monospace; background: #fef3c7; padding: 6px 10px; border-radius: 8px; overflow-wrap: anywhere; }
+.kiln-effect { font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; padding: 1px 6px; border-radius: 4px; background: #e7e5e4; }
+.kiln-effect-irreversible { background: #fee2e2; color: #991b1b; }
+.kiln-effect-write { background: #fef3c7; color: #92400e; }
+@media (prefers-reduced-motion: reduce) { .kiln-pending:empty::after { animation: none; } }

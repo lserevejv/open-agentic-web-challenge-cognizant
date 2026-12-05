@@ -1,0 +1,90 @@
+{
+  "brand": "Units Desk",
+  "networks": [
+    {
+      "name": "units_desk",
+      "front_man": "units_clerk",
+      "hocon": "./units_desk.network.json",
+      "description": "Exact unit conversions and unit definitions, from published definitions only.",
+      "tags": [
+        "agentified-website",
+        "units",
+        "kiln-runtime"
+      ],
+      "sample_queries": [
+        "Convert 5 miles to km",
+        "Convert 350 F to C",
+        "What is the definition of a nautical mile?",
+        "List units for volume",
+        "Save favourite \"mi\" to \"km\""
+      ]
+    }
+  ],
+  "llm_router": {
+    "default": "browser-local",
+    "model": "kiln-unigram-v1",
+    "module": "./kiln/local-router.js",
+    "byok_router": "https://openrouter.ai/api/v1",
+    "note": "The bundled statistical intent model runs in this browser. An optional visitor-selected chat router can run the same network."
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Units Desk calls no other sites. Other sites may load units_desk."
+  },
+  "agent_mcp": {
+    "protocol": "kiln-agent-mcp/v1",
+    "network": "units_desk",
+    "front_man": "units_clerk",
+    "available": false,
+    "reason": "Static site; no public MCP facade."
+  },
+  "theme": {
+    "primary": "#1d4ed8"
+  },
+  "linking": {
+    "protocol": "kiln-link/v1",
+    "exports": [
+      {
+        "network": "units_desk",
+        "front_man": "units_clerk",
+        "aliases": [
+          "units_desk",
+          "units_clerk"
+        ],
+        "url": "{{UNITS_BASE}}units_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "runtime": "kiln/1.0 (independent implementation of MVP Profile 0.3)",
+    "self_contained_runtime": true,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/kiln-bridge.html",
+    "bridge_protocol": "kiln-bridge/1",
+    "shared": [
+      "convert",
+      "unit_definition",
+      "list_units"
+    ],
+    "agentTools": [
+      "convert",
+      "unit_definition",
+      "list_units",
+      "save_favourite",
+      "clear_favourites"
+    ]
+  }
+}

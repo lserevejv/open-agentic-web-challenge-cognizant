@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kiln — Agent portability workbench</title>
+  <meta name="description" content="Run a published agent network in a second browser runtime and take the execution evidence with you.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; frame-src 'self' https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <link rel="alternate" type="application/json" href="./agent-manifest.json" title="Agent manifest">
+  <link rel="stylesheet" href="./kiln/kiln.css"><link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+<a class="skip" href="#workbench">Skip to workbench</a>
+<nav class="mast"><div class="wrap navrow"><a class="wordmark" href="./" aria-label="Kiln home"><i class="mark" aria-hidden="true"></i>Kiln</a><span class="navlabel">Agent portability lab</span><div class="navlinks"><a href="#workbench">Workbench</a><a href="./conformance.html">Checks</a><a href="./agent-manifest.json">Manifest ↗</a></div></div></nav>
+<header class="hero"><div class="wrap herogrid"><div><p class="kicker"><i></i> Open agentic web</p><h1>Will your agent<br><em>travel?</em></h1><p class="intro">Load another site's agent network into your browser. Watch it call home for a result, then take the run record with you.</p></div>
+<figure class="plate" aria-label="Schematic of Kiln running a peer network and calling a read-only action on Units Desk"><div class="platecap"><span>NETWORK SECTION</span><span>FIG. A</span></div><canvas id="schematic" width="920" height="430" aria-hidden="true"></canvas><div class="legend"><span><i></i>Caller runtime</span><span><i></i>Peer network</span><span><i></i>Site action</span></div></figure></div></header>
+<main class="wrap">
+<section id="workbench" class="bench"><div class="bar"><div><span class="index">01</span><h2>Run a handoff</h2></div><span class="badge">Two-origin example</span></div>
+<div class="benchgrid"><form id="transfer"><label for="measure">Conversion request</label><div class="fields"><input id="measure" type="number" step="any" value="5" min="-1000000000" max="1000000000" required aria-label="Amount"><select id="pair" aria-label="Unit pair"><option value="mi/km">Miles → kilometers</option><option value="F/C">Fahrenheit → Celsius</option><option value="GiB/MiB">Gibibytes → mebibytes</option><option value="imp_gal/l">Imperial gallons → liters</option></select></div><p>Kiln asks Units Desk to convert your value. You choose whether the two sites can connect.</p><button id="run-transfer" type="submit" disabled>Run handoff <span aria-hidden="true">↗</span></button></form>
+<div class="readout" aria-live="polite"><div class="readtop"><span>Execution record</span><span id="run-state">Idle</span></div><strong id="answer">Awaiting a run</strong><p id="run-detail">The result and its source appear here after execution.</p><details id="record-view" hidden><summary>View run record</summary><pre id="record-json"></pre></details><button id="download" type="button" hidden>Download run JSON ↓</button></div></div></section>
+<section class="bench" aria-labelledby="fire-h"><div class="bar"><div><span class="index">02</span><h2 id="fire-h">Inspect a network</h2></div><span class="badge">Published artifacts</span></div>
+<div class="panelbody"><label for="inspect-url">Network URL</label><form id="inspect-form" class="inspect"><input id="inspect-url" type="url" value="{{UNITS_BASE}}units_desk" required><button type="submit">Inspect</button></form><div class="examples" id="examples"></div><div id="report" class="report" aria-live="polite"></div></div></section>
+<section class="bench"><div class="bar"><div><span class="index">03</span><h2>Agent console</h2></div><span class="badge">Interactive</span></div><div id="assistant" class="panelbody"><p>Loading the published network…</p></div></section>
+<div class="lower"><section><h2>Saved inspections</h2><ul id="saved" class="saved"></ul></section><section><h2>Public files</h2><div class="filelinks"><a href="./agent-manifest.json">Manifest</a> <a href="./kiln_guide.network.json">Resolved graph</a> <a href="./kiln_guide.hocon">HOCON source</a> <a href="./kiln/index.js">Runtime</a> <a href="./links.json">Peer links</a></div><p>Network address<br><code id="network-url"></code></p></section></div>
+<noscript>Enable JavaScript to run this browser workbench. The public network files above can also be read directly.</noscript>
+</main><footer><div class="wrap navrow"><strong>Kiln</strong><a href="{{UNITS_BASE}}">Units Desk ↗</a><a href="{{REPO_URL}}">Source &amp; documentation ↗</a></div></footer></body></html>

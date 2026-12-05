@@ -1,0 +1,94 @@
+{
+  "brand": "Kiln",
+  "networks": [
+    {
+      "name": "kiln_guide",
+      "front_man": "kiln_guide",
+      "hocon": "./kiln_guide.network.json",
+      "description": "Fire-tests published agent networks in a second, independent runtime, and explains the MVP interoperability checks.",
+      "tags": [
+        "agentified-website",
+        "conformance",
+        "portability",
+        "kiln-runtime"
+      ],
+      "sample_queries": [
+        "Fire test {{UNITS_BASE}}units_desk",
+        "Which interoperability checks does the MVP spec define?",
+        "Convert 5 miles to km",
+        "Save report \"first fire test\"",
+        "List my saved reports",
+        "Delete all saved reports"
+      ]
+    }
+  ],
+  "llm_router": {
+    "default": "browser-local",
+    "model": "kiln-unigram-v1",
+    "module": "./kiln/local-router.js",
+    "byok_router": "https://api.openai.com/v1",
+    "note": "The bundled statistical intent model runs in this browser. An optional visitor-selected chat router can run the same network."
+  },
+  "allowed_peers": [
+    "{{UNITS_ORIGIN}}"
+  ],
+  "peer_policy": {
+    "mode": "consent",
+    "deny_origins": [
+      "https://denied.kiln.example"
+    ],
+    "note": "Kiln inspects other sites, so any HTTPS origin may be contacted, but only after the visitor approves that origin. Origins in deny_origins are never contacted."
+  },
+  "agent_mcp": {
+    "protocol": "kiln-agent-mcp/v1",
+    "network": "kiln_guide",
+    "front_man": "kiln_guide",
+    "available": false,
+    "reason": "Static site; no public MCP facade."
+  },
+  "theme": {
+    "primary": "#9a3412"
+  },
+  "linking": {
+    "protocol": "kiln-link/v1",
+    "exports": [
+      {
+        "network": "kiln_guide",
+        "front_man": "kiln_guide",
+        "aliases": [
+          "kiln_guide",
+          "kiln"
+        ],
+        "url": "{{KILN_BASE}}kiln_guide"
+      }
+    ],
+    "imports": [
+      {
+        "network": "units_desk",
+        "url": "{{UNITS_BASE}}units_desk"
+      }
+    ],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "runtime": "kiln/1.0 (independent implementation of MVP Profile 0.3)",
+    "self_contained_runtime": true,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "inspect_network",
+      "list_checks",
+      "save_report",
+      "list_reports",
+      "delete_reports"
+    ]
+  }
+}

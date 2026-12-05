@@ -1,0 +1,19 @@
+{
+  "name": "kiln-agentic-web",
+  "version": "1.0.0",
+  "description": "Kiln: an independent, zero-dependency browser runtime for the Open Agentic Web MVP Profile 0.3, plus two agentic websites that use it.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "serve": "node scripts/serve.mjs",
+    "test": "node --test --test-concurrency=1 \"tests/*.test.mjs\""
+  },
+  "devDependencies": {
+    "happy-dom": "^21.0.4"
+  }
+}

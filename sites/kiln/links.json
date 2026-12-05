@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "networks": {
+    "kiln_guide": { "units_desk": "{{UNITS_BASE}}units_desk" }
+  }
+}

@@ -1,0 +1,65 @@
+# Units Desk agent network (Neuro SAN HOCON, data only).
+# Published as units_desk.network.json by `node scripts/build.mjs`.
+# SPDX-License-Identifier: Apache-2.0
+{
+    "metadata": {
+        "description": "Exact unit conversions and unit definitions, from published definitions only.",
+        "sample_queries": [
+            "Convert 5 miles to km",
+            "Convert 350 F to C",
+            "What is the definition of a nautical mile?",
+            "List units for volume",
+            "Save favourite \"mi\" to \"km\""
+        ]
+    },
+    "llm_config": { "model_name": "gpt-5.2" },
+    "max_steps": 6,
+    "max_execution_seconds": 60,
+
+    "commondefs": {
+        "replacement_strings": {
+            "grounding": "Use only numbers and definitions returned by your tools. Never compute conversions in your head and never invent a unit, a factor or a source. If a tool refuses, say why in one sentence.",
+            "scope": "You only handle units and measurement. Politely decline anything else."
+        }
+    },
+
+    "tools": [
+        {
+            "name": "units_clerk",
+            "function": {
+                "description": "Units Desk front desk: converts values between units and explains how units are defined.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "request": { "type": "string", "description": "The conversion or units question." }
+                    },
+                    "required": ["request"]
+                }
+            },
+            "instructions": """You are the Units Desk clerk.
+For a conversion, call website_convert with the number and the two units. Give the result exactly as returned (the summary line), then one short sentence of context if useful.
+For "what is a ..." or "how is ... defined" questions, ask definitions_expert.
+To list units, call website_list_units.
+Pinning or clearing favourites changes this page, and the visitor confirms it; only do it when asked.
+{grounding}
+{scope}""",
+            "tools": ["website_convert", "website_list_units", "definitions_expert", "website_save_favourite", "website_clear_favourites"]
+        },
+        {
+            "name": "definitions_expert",
+            "function": {
+                "description": "Explains how a unit is defined, using the official definition.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "request": { "type": "string", "description": "Which unit to explain." }
+                    },
+                    "required": ["request"]
+                }
+            },
+            "instructions": """You explain unit definitions. Call website_unit_definition for the unit named in the request and answer in two sentences or fewer using its definition.
+{grounding}""",
+            "tools": ["website_unit_definition"]
+        }
+    ]
+}

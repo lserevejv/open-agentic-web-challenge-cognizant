@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kiln: live MVP interoperability checks</title>
+  <meta name="description" content="Runs the seven Open Agentic Web MVP interoperability checks live, in your browser, against Kiln and a second origin.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; frame-src 'self' https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./conformance-page.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="eyebrow"><a href="./">← Kiln</a></p>
+      <h1>Live interoperability checks</h1>
+      <p class="lede">The seven checks from section 6 of the Open Agentic Web MVP Profile 0.3, run now, in this tab, against this site and the separate Units Desk origin. Nothing is pre-recorded.</p>
+    </div>
+  </header>
+  <main class="wrap grid">
+    <section class="card wide">
+      <p>Caller: <code id="kiln-origin"></code> · Second origin: <code id="units-origin"></code></p>
+      <label><input type="checkbox" id="ask-me" checked> Ask before allowing an origin for a check (otherwise approvals are scripted and logged; the denied-origin check always declines)</label><br>
+      <label><input type="checkbox" id="use-byok" disabled> Also run check 2 with my saved model (<span id="byok-label">no saved model; set one in ⚙ AI model settings on the home page</span>)</label>
+      <p><button type="button" id="run">Run all seven checks</button> <span id="summary" class="muted"></span></p>
+      <p class="muted">Synthetic error fixtures live under <code>*.kiln.example</code>, a reserved domain served inside this page. They never reach the network. The canary key and canary note are fake strings used to prove nothing leaks.</p>
+      <ol id="results" class="checks"></ol>
+    </section>
+    <section class="card wide">
+      <h2>Activity</h2>
+      <div id="log" class="log" role="log" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer class="wrap foot"><p>Source: <a href="./kiln/conformance.js">kiln/conformance.js</a>. The same suite runs in the project's automated tests.</p></footer>
+</body>
+</html>

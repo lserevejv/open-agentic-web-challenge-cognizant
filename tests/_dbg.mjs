@@ -1,0 +1,17 @@
+import { Window } from 'happy-dom';
+import { buildForTests, distFetch, testBridgeFactory, kilnActionsFactory, KILN_BASE } from './helpers.mjs';
+buildForTests();
+const window = new Window({ url: KILN_BASE });
+for (const k of ['window','document','Node','HTMLElement','localStorage','location','Event']) Object.defineProperty(globalThis, k, { value: k==='window'?window:window[k], configurable: true, writable: true });
+const { mountAssistant } = await import('../kiln/ui.js');
+const root = document.createElement('div'); document.body.append(root);
+let rt; const defs = (await kilnActionsFactory())(() => rt);
+const a = await mountAssistant(root, { manifestUrl: `${KILN_BASE}agent-manifest.json`, fetch: distFetch(), actions: defs, openBridge: await testBridgeFactory() });
+rt = a.runtime;
+root.querySelector('.kiln-text').value = 'Convert 5 miles to km';
+root.querySelector('.kiln-input').dispatchEvent(new window.Event('submit', { cancelable: true, bubbles: true }));
+await new Promise(r => setTimeout(r, 300));
+const d = root.querySelector('dialog');
+console.log('dialog', !!d, d?.open, d?.getAttribute('open'), d?.textContent.slice(0,200));
+console.log('msgs', [...root.querySelectorAll('.kiln-msg')].map(e=>e.className+': '+e.textContent.slice(0,100)));
+console.log(rt.trace.events.map(e=>e.type+' '+(e.message||e.tool||e.origin||'')).join('\n'));
